@@ -1,0 +1,25 @@
+M6_W2_D1 trova le query con MongoDb Compass
+
+
+Query 1_ isActive:true
+{isActive:true} = 51
+
+Query 2_age<26
+{age: {$gt:26}= 54
+
+Query 3_age <26 >=30
+{age: {$gt:26, $lte:30}}= 19
+
+Query 4_ eyes=brown||blue
+{eyeColor: {$in:["brown","blue"]}} =66
+
+Query5_eyes!==green
+{eyeColor: {$ne:"green"}} =66
+
+Query 6_eyes!==green&&blue
+{eyeColor : { $nin: ["blue","green"]}}=35
+
+Query 7_company===fitcore, return email
+filter=>     {company: {$eq: "FITCORE"}}=  1
+project=>    {email:1, _id:0}=  { "email": "victoria.solis@fitcore.biz"}
+
